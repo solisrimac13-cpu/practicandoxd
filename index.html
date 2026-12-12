@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProExp | Portal de Empleos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- 2. Navbar (Header) -->
+  <header class="navbar">
+    <div class="navbar-contenedor">
+      <a href="#" class="logo" data-vista="ofertas">ProExp</a>
+
+      <nav class="nav-enlaces">
+        <a href="#" class="nav-link activo" data-vista="ofertas">Inicio</a>
+        <a href="#" class="nav-link" data-vista="ofertas">Ofertas Lab</a>
+        <a href="#" class="nav-link" data-vista="ayuda">Ayuda</a>
+        <a href="#" class="nav-link" data-vista="guardados">
+          Guardados <span id="contador-guardados" class="badge">0</span>
+        </a>
+      </nav>
+
+      <div class="perfil">
+        <div class="avatar">JP</div>
+        <span>Mi Perfil</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor-principal">
+    <!-- 3. Buscador y Filtros -->
+    <section id="seccion-buscador" class="buscador-box">
+      <input 
+        type="text" 
+        id="input-puesto" 
+        placeholder="Puesto o carrera (ej. Sistemas, Mecatrónica, React...)"
+      >
+      <input 
+        type="text" 
+        id="input-lugar" 
+        placeholder="Ubicación (ej. Lima, Remoto, Arequipa...)"
+      >
+      <select id="select-experiencia">
+        <option value="todos">Cualquier experiencia</option>
+        <option value="0">Sin experiencia / Prácticas</option>
+        <option value="1-2">1 a 2 años</option>
+        <option value="3+">3 años a más</option>
+      </select>
+    </section>
+
+    <!-- Encabezado de sección dinámica -->
+    <div class="cabecera-resultados">
+      <h1 id="titulo-vista">Ofertas Laborales Disponibles</h1>
+      <p id="subtitulo-vista">Explora oportunidades en Ingeniería de Sistemas e Ingeniería Mecatrónica</p>
+    </div>
+
+    <!-- 4. Contenedor de Ofertas (Main) -->
+    <section id="contenedor-ofertas" class="grid-ofertas">
+      <!-- Las tarjetas se inyectan dinámicamente desde js/app.js -->
+    </section>
+
+    <!-- Vista de Ayuda (Oculta por defecto) -->
+    <section id="vista-ayuda" class="caja-ayuda oculto">
+      <h2>Centro de Ayuda ProExp</h2>
+      <p><strong>¿Cómo postular?</strong> Haz clic en el botón "Postular" dentro de la oferta de tu interés para enviar tu perfil profesional directamente a la empresa.</p>
+      <p><strong>¿Cómo guardar ofertas?</strong> Haz clic en la estrella ubicada en la esquina superior derecha de cualquier tarjeta para almacenarla en tu pestaña de <em>Guardados</em>.</p>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

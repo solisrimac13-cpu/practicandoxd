@@ -1,0 +1,332 @@
+/* 1. Paleta de Colores y Variables */
+:root {
+  --bg-pagina: #F8FAFC;
+  --bg-tarjeta: #FFFFFF;
+  --color-primario: #0F172A;
+  --color-acento: #2563EB;
+  
+  /* Derivados sutiles de la misma paleta */
+  --texto-secundario: #475569;
+  --borde-suave: #E2E8F0;
+  --sombra-card: 0 4px 12px rgba(15, 23, 42, 0.04);
+  --sombra-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --radio: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-pagina);
+  color: var(--color-primario);
+  line-height: 1.6;
+}
+
+/* 2. Navbar */
+.navbar {
+  background-color: var(--bg-tarjeta);
+  border-bottom: 1px solid var(--borde-suave);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-acento);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.nav-enlaces {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-primario);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-link:hover,
+.nav-link.activo {
+  color: var(--color-acento);
+  border-bottom-color: var(--color-acento);
+}
+
+.badge {
+  background-color: var(--color-acento);
+  color: var(--bg-tarjeta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--color-primario);
+  color: var(--bg-tarjeta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+/* Contenedor Principal */
+.contenedor-principal {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* 3. Buscador y Filtros */
+.buscador-box {
+  background-color: var(--bg-tarjeta);
+  padding: 1.25rem;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-card);
+  border: 1px solid var(--borde-suave);
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.buscador-box input,
+.buscador-box select {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--borde-suave);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--color-primario);
+  background-color: var(--bg-pagina);
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.buscador-box input:focus,
+.buscador-box select:focus {
+  border-color: var(--color-acento);
+  background-color: var(--bg-tarjeta);
+}
+
+.cabecera-resultados {
+  margin-bottom: 1.75rem;
+}
+
+.cabecera-resultados h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.cabecera-resultados p {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+}
+
+/* 4. Contenedor de Ofertas (Horizontal / Grid) */
+.grid-ofertas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+  gap: 1.75rem;
+}
+
+/* 5. Contenido de cada Card */
+.card-empleo {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio);
+  padding: 1.75rem;
+  box-shadow: var(--sombra-card);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-empleo:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-hover);
+}
+
+.btn-estrella {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #CBD5E1;
+  transition: transform 0.15s, color 0.2s;
+}
+
+.btn-estrella:hover {
+  transform: scale(1.15);
+}
+
+.btn-estrella.guardado {
+  color: var(--color-acento);
+}
+
+.etiqueta-carrera {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-acento);
+  background-color: rgba(37, 99, 235, 0.08);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  width: fit-content;
+}
+
+.card-titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding-right: 2.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.card-meta {
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.card-descripcion {
+  font-size: 0.95rem;
+  color: var(--color-primario);
+  margin-bottom: 1rem;
+}
+
+.card-requerimientos {
+  margin-left: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+
+.card-requerimientos li {
+  margin-bottom: 0.35rem;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde-suave);
+}
+
+.salario {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-primario);
+}
+
+.btn-postular {
+  background-color: var(--color-acento);
+  color: var(--bg-tarjeta);
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-postular:hover {
+  opacity: 0.92;
+}
+
+.btn-postular.postulado {
+  background-color: var(--color-primario);
+  cursor: default;
+}
+
+/* Estados vacíos y vistas */
+.mensaje-vacio,
+.caja-ayuda {
+  background-color: var(--bg-tarjeta);
+  padding: 2.5rem;
+  border-radius: var(--radio);
+  border: 1px solid var(--borde-suave);
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.caja-ayuda {
+  text-align: left;
+}
+
+.caja-ayuda h2 {
+  margin-bottom: 1rem;
+}
+
+.caja-ayuda p {
+  margin-bottom: 0.8rem;
+  color: var(--texto-secundario);
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .navbar-contenedor {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .buscador-box {
+    flex-direction: column;
+  }
+  .grid-ofertas {
+    grid-template-columns: 1fr;
+  }
+}
